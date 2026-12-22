@@ -1,0 +1,56 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta
+      name="viewport"
+      content="width=device-width, initial-scale=1, viewport-fit=cover"
+    />
+    <meta name="apple-mobile-web-app-capable" content="yes" />
+    <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
+    <meta name="theme-color" content="#0c0e12" />
+    <meta name="format-detection" content="telephone=no" />
+    <title>Random Site</title>
+    <link rel="stylesheet" href="/styles.css" />
+  </head>
+  <body>
+    <div id="app" class="app">
+      <header class="chrome">
+        <button id="nextBtn" class="next-btn" type="button">Find a new site</button>
+        <p id="statusLine" class="status-line">Looking for a site…</p>
+      </header>
+
+      <main class="stage-wrap">
+        <section id="stage" class="stage" aria-live="polite">
+          <iframe
+            id="siteFrame"
+            class="site-frame"
+            title="Random website"
+            referrerpolicy="no-referrer"
+            sandbox="allow-scripts allow-same-origin allow-forms allow-popups allow-popups-to-escape-sandbox"
+          ></iframe>
+          <button
+            id="tapCatcher"
+            class="tap-catcher"
+            type="button"
+            aria-label="Open this site full screen"
+          ></button>
+          <div id="loading" class="overlay loading" hidden>
+            <div class="spinner" aria-hidden="true"></div>
+            <p>Finding a site…</p>
+          </div>
+          <div id="error" class="overlay error" hidden>
+            <p id="errorText">That site did not load.</p>
+            <button id="retryBtn" class="retry-btn" type="button">Try another site</button>
+          </div>
+        </section>
+      </main>
+    </div>
+
+    <button id="minimizeTab" class="minimize-tab" type="button" hidden>
+      Minimize
+    </button>
+
+    <script src="/app.js"></script>
+  </body>
+</html>
